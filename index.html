@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#090d17" />
+  <title>RIFTBOUND — Hero Arena</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Riftbound home"><span class="brand-mark">R</span><span>RIFT<span class="brand-light">BOUND</span></span></a>
+      <div class="season"><i></i> CONVERGENCE // SEASON 01</div>
+      <div class="top-right"><span class="server"><i></i> ARENA ONLINE</span><button class="icon-btn" id="soundBtn" title="Toggle sound">♫</button><button class="icon-btn" id="helpBtn" title="Controls">?</button></div>
+    </header>
+
+    <section class="game-layout">
+      <section class="arena-column">
+        <div class="matchbar">
+          <div class="team-score blue-score"><span class="score-sigil">✦</span><span id="blueKills">0</span><small>KILLS</small></div>
+          <div class="match-center"><div class="match-label">THE NEXUS FRONT</div><div class="match-time" id="clock">00:00</div><div class="match-progress"><span id="progress"></span></div></div>
+          <div class="team-score red-score"><small>KILLS</small><span id="redKills">0</span><span class="score-sigil">◆</span></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="arena" width="1000" height="570" aria-label="Top down MOBA game arena"></canvas>
+          <div class="game-hint" id="gameHint"><span>WASD</span> Move <b>·</b> <span>CLICK</span> Attack <b>·</b> <span>Q / W / E / R</span> Abilities</div>
+          <div class="toast" id="toast"></div>
+          <div class="level-toast" id="levelToast">LEVEL UP!</div>
+          <div class="end-screen hidden" id="endScreen"><div class="end-kicker">THE RIFT REMEMBERS</div><h2 id="endTitle">VICTORY</h2><p id="endCopy">The enemy nexus has fallen.</p><button id="rematchBtn" class="primary-btn">PLAY AGAIN <span>↗</span></button></div>
+        </div>
+        <div class="combat-hud">
+          <div class="hero-portrait" id="heroPortrait"><span id="heroGlyph">B</span><em id="heroLevel">1</em></div>
+          <div class="vitals"><div class="vital-row"><span class="vital-label">HP</span><div class="meter hp-meter"><i id="hpFill"></i></div><b id="hpText">1000 / 1000</b></div><div class="vital-row"><span class="vital-label mana-label">MP</span><div class="meter mana-meter"><i id="manaFill"></i></div><b id="manaText">500 / 500</b></div><div class="xp-track"><i id="xpFill"></i></div></div>
+          <div class="abilities" id="abilities"></div>
+          <div class="hud-stats"><div><small>GOLD</small><strong><span class="coin">◆</span><span id="gold">500</span></strong></div><div><small>CS</small><strong id="cs">0</strong></div><div><small>K / D</small><strong id="kd">0 / 0</strong></div></div>
+        </div>
+        <div class="bottom-tools"><div class="emblem-label">EMBLEM <span id="emblemName">ASSAULT</span></div><div class="emblem-picks"><button class="emblem active" data-emblem="assault" title="Assault: +8% attack damage">⚔<span>ASSAULT</span></button><button class="emblem" data-emblem="arcane" title="Arcane: +10% ability power">✧<span>ARCANE</span></button><button class="emblem" data-emblem="vitality" title="Vitality: +12% max health">⬡<span>VITALITY</span></button></div><div class="objective-note"><i></i> DESTROY THE ENEMY NEXUS</div></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-tabs"><button class="tab active" data-tab="shop">ARMORY <span>01</span></button><button class="tab" data-tab="roster">ROSTER <span>12</span></button></div>
+        <div class="shop-view" id="shopView">
+          <div class="panel-heading"><div><span class="eyebrow">FIELD SHOP</span><h2>GEAR UP</h2></div><span class="gold-pill">◆ <b id="shopGold">500</b></span></div>
+          <div class="shop-filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="attack">ATTACK</button><button class="filter" data-filter="defense">DEFENSE</button><button class="filter" data-filter="magic">MAGIC</button></div>
+          <div class="item-list" id="itemList"></div>
+          <div class="build-title"><span>YOUR BUILD</span><span id="buildCount">0 / 6</span></div><div class="build-slots" id="buildSlots"></div>
+          <p class="shop-tip">Buy in the armory. Items are active immediately.</p>
+        </div>
+        <div class="roster-view hidden" id="rosterView">
+          <div class="panel-heading"><div><span class="eyebrow">CHOOSE YOUR CHAMPION</span><h2>THE ROSTER</h2></div></div>
+          <p class="roster-note">12 icons from two worlds. Select a hero before the match or swap on respawn.</p>
+          <div class="roster-grid" id="rosterGrid"></div>
+        </div>
+        <div class="mini-map"><div class="mini-head"><span>TACTICAL MAP</span><span><i class="dot blue-dot"></i> ALLY <i class="dot red-dot"></i> ENEMY</span></div><canvas id="minimap" width="220" height="112"></canvas></div>
+      </aside>
+    </section>
+    <footer><span>RIFTBOUND <b>·</b> A FAN-MADE HERO ARENA</span><span>ONE LANE. TWO WORLDS. NO HOLDING BACK.</span><span>LOCAL MATCH <b>·</b> V 1.0</span></footer>
+  </main>
+  <div class="modal-backdrop" id="championModal"><div class="champion-modal"><div class="modal-top"><div><span class="eyebrow">SELECT YOUR CHAMPION</span><h1>CHOOSE YOUR <span>LEGEND.</span></h1></div><div class="modal-mark">R</div></div><p class="modal-copy">The worlds have collided. Pick a fighter and take the fight to the enemy nexus.</p><div class="champion-grid" id="championGrid"></div><div class="modal-bottom"><span>12 CHAMPIONS <b>·</b> 2 UNIVERSES</span><button class="primary-btn" id="lockIn">LOCK IN <span>↗</span></button></div></div></div>
+  <div class="help-modal hidden" id="helpModal"><div class="help-card"><button id="closeHelp" class="close-btn">×</button><span class="eyebrow">QUICK FIELD GUIDE</span><h2>HOW TO PLAY</h2><p><b>W A S D</b> Move across the battlefield. <b>Left click</b> or <b>Space</b> attacks the nearest enemy.</p><p><b>Q · W · E · R</b> cast abilities. Tap the ability cards or press their keys. Abilities cost mana.</p><p>Destroy enemy towers, clear minions, earn gold, and take down the <b>red nexus</b>. Buy gear in the Armory to power up.</p><button class="primary-btn" id="gotIt">GOT IT <span>↗</span></button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
